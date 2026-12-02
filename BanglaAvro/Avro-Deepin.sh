@@ -72,7 +72,7 @@ if [[ "${XDG_SESSION_TYPE:-x11}" != "wayland" ]]; then
 fi
 
 echo "[5/5] Restarting IBus daemon if active..."
-if command -v ibus >/dev/null 2>&1 && pgrep -u "$USER" -x ibus-daemon >/dev/null 2>&1; then
+if command -v ibus >/dev/null 2>&1 && pgrep -u "${USER:-$(id -un)}" -x ibus-daemon >/dev/null 2>&1; then
   ibus restart || true
 fi
 
